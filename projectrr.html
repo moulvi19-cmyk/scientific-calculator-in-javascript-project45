@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calculator</title>
+<style>
+  body {
+    background-color: #121212;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  #calc {
+    background: #181818;
+    border-radius: 15px;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+  }
+  #display {
+    background: #222;
+    border-radius: 10px;
+    padding: 15px;
+    color: white;
+    font-size: 24px;
+    text-align: right;
+    margin-bottom: 15px;
+    user-select: none;
+    min-height: 40px;
+  }
+  .btn {
+    background: #2c2c2c;
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+    margin: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 5px rgba(0,0,0,0.8);
+  }
+  .btn.operation {
+    color: #e1c340;
+    font-weight: bold;
+  }
+  #buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn-equal {
+    background: #f5a623;
+    color: #100f0f;
+    box-shadow:
+      5px 5px 15px #0a0701,
+      -5px -5px 15px #1a1a19;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1.8rem;
+    grid-column: 4 / 5;
+    grid-row: 5 / 6;
+  }
+  .btn-equal:active {
+    box-shadow:
+      inset 5px 5px 15px #b37508,
+      inset -5px -5px 15px #fbbc42;
+  }
+  .btn.o {
+    color: #d8f99f;
+     font-weight: bold;
+  }
+  .btn.w {
+    color: white;
+     font-weight: bold;
+
+  }
+</style>
+</head>
+<body>
+
+<div id="calc">
+  <div id="display">0</div>
+
+  <div id="buttons">
+    
+    <button class="btn o " onclick="allClear()">AC</button>
+    <button class="btn o" onclick="del()">DEL</button>
+    <button class="btn o" onclick="appendOperator('%')">%</button>
+    <button class="btn o" onclick="appendOperator('/')">/</button>
+
+   <a href="rr.html">
+    <button class="btn w" aria-label="Open Basic Calculator">Base</button></a>
+    <button class="btn" onclick="appendDigit('7')">7</button>
+    <button class="btn" onclick="appendDigit('8')">8</button>
+    <button class="btn" onclick="appendDigit('9')">9</button>
+
+    <button class="btn o" onclick="appendOperator('-')">-</button>
+    <button class="btn o" onclick="sqrt()">√</button>
+    <button class="btn" onclick="appendDigit('4')">4</button>
+    <button class="btn" onclick="appendDigit('5')">5</button>
+
+    <button class="btn" onclick="appendDigit('6')">6</button>
+    <button class="btn o" onclick="appendOperator('+')">+</button>
+    <button class="btn o" onclick="square()">x²</button>
+    <button class="btn" onclick="appendDigit('1')">1</button>
+
+    <button class="btn" onclick="appendDigit('2')">2</button>
+    <button class="btn" onclick="appendDigit('3')">3</button>
+    <button class="btn o" onclick="trig('sin')">sin</button>
+    <button class="btn o" onclick="trig('cos')">cos</button>
+
+    <button class="btn" onclick="appendDigit('0')">0</button>
+    <button class="btn" onclick="appendDot()">.</button>
+    <button class="btn o" onclick="trig('tan')">tan</button>
+    <button class="btn o" onclick="log()">log</button>
+
+    <button class="btn-equal" style="width: 100%;" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+  let expression = '';
+
+  function updateDisplay() {
+    const display = document.getElementById('display');
+    display.textContent = expression || '0';
+  }
+
+  function appendDigit(digit) {
+    expression += digit;
+    updateDisplay();
+  }
+  
+
+ 
+
+  function appendOperator(op) {
+    if (expression === '') return;
+    // Avoid multiple operators at the end
+    if ('+-*/%'.includes(expression.slice(-1))) {
+      expression = expression.slice(0, -1);
+    }
+    expression += op;
+    updateDisplay();
+  }
+
+  function appendDot() {
+    if (!expression || '+-*/%'.includes(expression.slice(-1))) {
+      expression += '0.';
+    } else {
+      // Don't allow multiple dots in a number
+      const parts = expression.split(/[\+\-\*\/\%]/);
+      const last = parts[parts.length - 1];
+      if (!last.includes('.')) {
+        expression += '.';
+      }
+    }
+    updateDisplay();
+  }
+
+  function allClear() {
+    expression = '';
+    updateDisplay();
+  }
+
+  function del() {
+    expression = expression.slice(0, -1);
+    updateDisplay();
+  }
+
+  function calculate() {
+    try {
+      let tempExp = expression.replace(/√/g, 'Math.sqrt');
+      tempExp = tempExp.replace(/(\d+)x²/g, (_, n) => `Math.pow(${n},2)`);
+      // More sanitization could be added here
+      let result = eval(expression);
+      if (result === undefined) result = '';
+      expression = result.toString();
+    } catch (e) {
+      expression = 'Error';
+    }
+    updateDisplay();
+  }
+
+  function sqrt() {
+    try {
+      let val = parseFloat(expression);
+      if (!isNaN(val)) {
+        expression = Math.sqrt(val).toString();
+      } else {
+        expression = 'Error';
+      }
+    } catch {
+      expression = 'Error';
+    }
+    updateDisplay();
+  }
+
+  function square() {
+    try {
+      let val = parseFloat(expression);
+      if (!isNaN(val)) {
+        expression = Math.pow(val, 2).toString();
+      } else {
+        expression = 'Error';
+      }
+    } catch {
+      expression = 'Error';
+    }
+    updateDisplay();
+  }
+
+  function trig(fn) {
+    try {
+      let val = parseFloat(expression);
+      if (isNaN(val)) {
+        expression = 'Error';
+      } else {
+        const rad = (val * Math.PI) / 180; // converting degree to radian
+        if (fn === 'sin') expression = Math.sin(rad).toFixed(6);
+        else if (fn === 'cos') expression = Math.cos(rad).toFixed(6);
+        else if (fn === 'tan') expression = Math.tan(rad).toFixed(6);
+      }
+    } catch {
+      expression = 'Error';
+    }
+updateDisplay();
+  }
+
+  function log() {
+    try {
+      let val = parseFloat(expression);
+      if (val > 0) {
+        expression = Math.log10(val).toFixed(6);
+      } else {
+        expression = 'Error';
+      }
+    } catch {
+      expression = 'Error';
+    }
+    updateDisplay();
+  }
+</script>
+
+</body>
+</html>

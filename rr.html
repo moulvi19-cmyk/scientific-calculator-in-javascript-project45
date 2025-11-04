@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neumorphic Calculator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Neumorphic background and container */
+  body {
+    background: #2c2c2c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+  }
+  .calculator {
+    background: #2f2f2f;
+    border-radius: 1rem;
+    box-shadow:
+      5px 5px 15px #242424,
+      -5px -5px 15px #393939;
+    width: 320px;
+    padding: 2rem 1.8rem 2.5rem;
+    color: white;
+  }
+  .display {
+    height: 4rem;
+    background: #2c2c2c;
+    border-radius: 1rem;
+    box-shadow:
+      inset 5px 5px 8px #242424,
+      inset -5px -5px 8px #393939;
+    font-size: 2.5rem;
+    text-align: right;
+    padding: 0 1rem;
+    line-height: 4rem;
+    font-weight: 600;
+    margin-bottom: 1.8rem;
+    user-select: none;
+  }
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.3rem;
+  }
+  button {
+    all: unset;
+    cursor: pointer;
+    height: 3.8rem;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: white;
+    user-select: none;
+    box-shadow:
+      5px 5px 8px #242424,
+      -5px -5px 8px #393939;
+    transition: box-shadow 0.2s ease-in-out, color 0.2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  button:active {
+    box-shadow:
+      inset 5px 5px 8px #242424,
+      inset -5px -5px 8px #393939;
+  }
+  .btn-ac, .btn-del, .btn-percent {
+    color: #d8f99f;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .btn-w {
+   color: white;
+  font-weight: 700;
+    font-size: 1.7rem;
+  }
+  .operator {
+    color: #d8f99f;
+    font-weight: 700;
+    font-size: 1.7rem;
+  }
+  .btn-equal {
+    background: #f5a623;
+    color: #100f0f;
+    box-shadow:
+      5px 5px 15px #121212,
+      -5px -5px 15px #080807;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1.8rem;
+    grid-column: 4 / 5;
+    grid-row: 5 / 6;
+  }
+  .btn-equal:active {
+    box-shadow:
+      inset 5px 5px 15px #b37508,
+      inset -5px -5px 15px #fbbc42;
+  }
+  /* Double zero button style */
+  .btn-double-zero {
+    border-radius: 50rem;
+    padding-left: 1.6rem;
+    padding-right: 1.6rem;
+    font-size: 1.3rem;
+    justify-content: center;
+  }
+  /* Responsive font adjustment */
+  @media (max-width: 375px) {
+    .calculator {
+      width: 280px;
+      padding: 1.8rem 1.2rem 2rem;
+    }
+    .display {
+      font-size: 2rem;
+      height: 3.6rem;
+      line-height: 3.6rem;
+      margin-bottom: 1.3rem;
+    }
+    button {
+      height: 3.4rem;
+      font-size: 1.1rem;
+    }
+    .btn-equal {
+      font-size: 1.5rem;
+      grid-row: auto;
+    }
+    .btn-double-zero {
+      padding-left: 1.2rem;
+      padding-right: 1.2rem;
+      font-size: 1.1rem;
+    }
+  }
+</style>
+</head>
+<body>
+    
+<div class="calculator" role="region" aria-label="Calculator">
+  <div class="display" id="display" aria-live="polite" aria-atomic="true">0</div>
+  <div class="buttons">
+    <a href="projectrr.html">
+    <button class="btn-w" aria-label="Open Basic Calculator">Sci</button></a>
+    <button type="button" class="btn-ac" data-action="clear" aria-label="All Clear">AC</button>
+    <button type="button" class="btn-del" data-action="delete" aria-label="Delete last character">DEL</button>
+    <button type="button" class="btn-percent operator" data-action="operator" data-value="%" aria-label="Percent">%</button>
+    <button type="button" class="operator" data-action="operator" data-value="/" aria-label="Divide">/</button>
+
+    <button type="button" data-action="number" data-value="7" aria-label="7">7</button>
+    <button type="button" data-action="number" data-value="8" aria-label="8">8</button>
+    <button type="button" data-action="number" data-value="9" aria-label="9">9</button>
+    <button type="button" class="operator" data-action="operator" data-value="*" aria-label="Multiply">*</button>
+
+    <button type="button" data-action="number" data-value="4" aria-label="4">4</button>
+    <button type="button" data-action="number" data-value="5" aria-label="5">5</button>
+    <button type="button" data-action="number" data-value="6" aria-label="6">6</button>
+    <button type="button" class="operator" data-action="operator" data-value="-" aria-label="Minus">-</button>
+
+    <button type="button" data-action="number" data-value="1" aria-label="1">1</button>
+    <button type="button" data-action="number" data-value="2" aria-label="2">2</button>
+    <button type="button" data-action="number" data-value="3" aria-label="3">3</button>
+    <button type="button" class="operator" data-action="operator" data-value="+" aria-label="Plus">+</button>
+
+    <button type="button" class="btn-double-zero" data-action="number" data-value="00" aria-label="Double zero">00</button>
+    <button type="button" data-action="number" data-value="0" aria-label="Zero">0</button>
+    <button type="button" data-action="decimal" data-value="." aria-label="Decimal point">.</button>
+    <button type="button" class="btn-equal" data-action="equals" aria-label="Equal sign">=</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const display = document.getElementById('display');
+    let currentInput = '';
+    let lastInputIsOperator = false;
+    const operators = ['+', '-', '*', '/', '%'];
+
+    function updateDisplay() {
+      display.textContent = currentInput || '0';
+    }
+
+    function clearAll() {
+      currentInput = '';
+      lastInputIsOperator = false;
+      updateDisplay();
+    }
+
+    function deleteLast() {
+      if (currentInput.length > 0) {
+        currentInput = currentInput.slice(0, -1);
+        // Recompute lastInputIsOperator after deletion
+        lastInputIsOperator = currentInput.length > 0 ? operators.includes(currentInput.slice(-1)) : false;
+        updateDisplay();
+      }
+    }
+
+    function appendNumber(num) {
+      // Prevent multiple leading zeros like 00 or 0000 etc at start.
+      if (currentInput === '0' && (num === '0' || num === '00')) return;
+      if (num === '00') {
+        // Only append '00' if current input is not empty and last input is not operator
+        if (currentInput.length > 0 && !lastInputIsOperator) {
+          currentInput += '00';
+          lastInputIsOperator = false;
+          updateDisplay();
+        }
+        return;
+      }
+      // If previous was zero & no decimal point, replace zero with new num
+      if (currentInput === '0' && num !== '.') {
+        currentInput = num;
+      } else {
+        currentInput += num;
+      }
+      lastInputIsOperator = false;
+      updateDisplay();
+    }
+
+    function appendOperator(op) {
+      if (currentInput.length === 0) {
+        // Do not allow operator if no number input yet except minus for negative start
+        if (op === '-') {
+          currentInput = op;
+          lastInputIsOperator = true;
+          updateDisplay();
+        }
+        return;
+      }
+      // Prevent two operators in a row - replace last operator if necessary
+      if (lastInputIsOperator) {
+        currentInput = currentInput.slice(0, -1) + op;
+      } else {
+        currentInput += op;
+      }
+      lastInputIsOperator = true;
+      updateDisplay();
+    }
+
+    function appendDecimal() {
+      if (currentInput.length === 0) {
+        currentInput = '0.';
+        lastInputIsOperator = false;
+        updateDisplay();
+        return;
+      }
+      // Find last number segment (after last operator)
+      let lastOperatorIndex = -1;
+      for (let i = currentInput.length - 1; i >= 0; i--) {
+        if (operators.includes(currentInput[i])) {
+          lastOperatorIndex = i;
+          break;
+        }
+      }
+      const lastNumber = currentInput.slice(lastOperatorIndex + 1);
+      // If last number segment already contains a decimal, ignore
+      if (lastNumber.includes('.')) return;
+      currentInput += '.';
+      lastInputIsOperator = false;
+      updateDisplay();
+    }
+
+    function calculate() {
+      if (currentInput.length === 0) {
+        return;
+      }
+      // Prevent calculation if last input is operator
+      if (lastInputIsOperator) {
+        currentInput = currentInput.slice(0, -1);
+      }
+      try {
+        // Replace % with *0.01 for percentage calculation
+        let expression = currentInput.replace(/%/g, '*0.01');
+        // Use Function constructor instead of eval for safer eval
+        // eslint-disable-next-line no-new-func
+        let result = Function('"use strict";return (' + expression + ')')();
+        if (result === Infinity || result === -Infinity || isNaN(result)) {
+          currentInput = 'Error';
+        } else {
+          // Format to max 9 decimal if needed
+          if (typeof result === 'number' && !Number.isInteger(result)) {
+            result = parseFloat(result.toFixed(9));
+          }
+          currentInput = result.toString();
+        }
+      } catch (e) {
+        currentInput = 'Error';
+      }
+      lastInputIsOperator = false;
+      updateDisplay();
+    }
+
+
+    document.querySelectorAll('.buttons button').forEach(button => {
+      button.addEventListener('click', () => {
+        if (button.dataset.action === 'clear') {
+          clearAll();
+        } else if (button.dataset.action === 'delete') {
+          deleteLast();
+        } else if (button.dataset.action === 'number') {
+          appendNumber(button.dataset.value);
+        } else if (button.dataset.action === 'operator') {
+          appendOperator(button.dataset.value);
+        } else if (button.dataset.action === 'decimal') {
+          appendDecimal();
+        } else if (button.dataset.action === 'equals') {
+          calculate();
+        }
+      });
+    });
+
+    // Keyboard support
+    window.addEventListener('keydown', e => {
+      if ((e.key >= '0' && e.key <= '9') || e.key === '.') {
+        if (e.key === '.') {
+          appendDecimal();
+        } else {
+          appendNumber(e.key);
+        }
+      } else if (operators.includes(e.key)) {
+        appendOperator(e.key);
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        calculate();
+      } else if (e.key === 'Backspace') {
+        deleteLast();
+      } else if (e.key.toLowerCase() === 'c') {
+        clearAll();
+      }
+    });
+
+    updateDisplay();
+  })();
+</script>
+</body>
+</htm
